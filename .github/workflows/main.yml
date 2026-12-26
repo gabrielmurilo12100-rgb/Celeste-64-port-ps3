@@ -1,0 +1,24 @@
+name: Build PS3 Homebrew
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: ps3dev/ps3toolchain:latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check toolchain env
+        run: |
+          env | grep -E "PS3|PSL1GHT|PATH" || true
+          ls -la /usr/local/ps3dev || true
+
+      - name: Build ELF
+        run: |
+          make -j2
